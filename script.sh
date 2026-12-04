@@ -212,6 +212,9 @@ show_service_execute(){
             fi
             ;;
         restart)
+            systemctl daemon-reload # add other commend as reload
+
+
             if systemctl restart "$SERVICE_NAME"; then
                 echo -e "${GREEN}Service restarted successfully.${RESET}"
             else
